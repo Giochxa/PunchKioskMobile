@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PunchKioskMobile.Views.Pages.KioskIdleNotePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kiosk Idle Note"
+    BackgroundColor="#1E1E1E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Label Text="Kiosk Idle Note"
+                   FontSize="22"
+                   TextColor="#DDDDDD"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Kiosk idle note" TextColor="#DDDDDD" />
+            <Editor Text="{Binding IdleNote}"
+                    AutoSize="TextChanges"
+                    MinimumHeightRequest="96"
+                    TextColor="#DDDDDD"
+                    PlaceholderColor="#777777"
+                    BackgroundColor="#2A2A2A" />
+
+            <Label Text="Kiosk idle note text color" TextColor="#DDDDDD" />
+            <Grid ColumnDefinitions="*,64" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Entry Text="{Binding TextColorHex}"
+                           TextColor="#DDDDDD"
+                           Placeholder="#FFFFFF"
+                           PlaceholderColor="#777777"
+                           BackgroundColor="#2A2A2A" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="{Binding TextRed, StringFormat='R {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                        <Label Text="{Binding TextGreen, StringFormat='G {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                        <Label Text="{Binding TextBlue, StringFormat='B {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <Border Grid.Column="1"
+                        WidthRequest="56"
+                        HeightRequest="56"
+                        Stroke="#666666"
+                        StrokeThickness="1"
+                        BackgroundColor="{Binding TextPreviewColor}"
+                        VerticalOptions="Start">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                </Border>
+            </Grid>
+
+            <Label Text="Kiosk idle note font family" TextColor="#DDDDDD" />
+            <Entry Text="{Binding IdleNoteFontFamily}"
+                   TextColor="#DDDDDD"
+                   Placeholder="Default"
+                   PlaceholderColor="#777777"
+                   BackgroundColor="#2A2A2A" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Label Text="Kiosk idle note font size" TextColor="#DDDDDD" />
+                    <Entry Text="{Binding IdleNoteFontSize}"
+                           Keyboard="Numeric"
+                           TextColor="#DDDDDD"
+                           Placeholder="34"
+                           PlaceholderColor="#777777"
+                           BackgroundColor="#2A2A2A" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Kiosk idle note font style" TextColor="#DDDDDD" />
+                    <Picker ItemsSource="{Binding FontAttributeOptions}"
+                            SelectedItem="{Binding IdleNoteFontAttributes}"
+                            TextColor="#DDDDDD"
+                            BackgroundColor="#2A2A2A" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Kiosk idle background color" TextColor="#DDDDDD" />
+            <Grid ColumnDefinitions="*,64" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Entry Text="{Binding BackgroundColorHex}"
+                           TextColor="#DDDDDD"
+                           Placeholder="#1E1E1E"
+                           PlaceholderColor="#777777"
+                           BackgroundColor="#2A2A2A" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="{Binding BackgroundRed, StringFormat='R {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                        <Label Text="{Binding BackgroundGreen, StringFormat='G {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                        <Label Text="{Binding BackgroundBlue, StringFormat='B {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <Border Grid.Column="1"
+                        WidthRequest="56"
+                        HeightRequest="56"
+                        Stroke="#666666"
+                        StrokeThickness="1"
+                        BackgroundColor="{Binding BackgroundPreviewColor}"
+                        VerticalOptions="Start">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                </Border>
+            </Grid>
+
+            <Label Text="Kiosk idle sub text" TextColor="#DDDDDD" />
+            <Entry Text="{Binding IdleSubText}"
+                   TextColor="#DDDDDD"
+                   Placeholder="დასაფიქსირებლად შეეხეთ ეკრანს"
+                   PlaceholderColor="#777777"
+                   BackgroundColor="#2A2A2A" />
+
+            <Label Text="Kiosk idle sub text color" TextColor="#DDDDDD" />
+            <Grid ColumnDefinitions="*,64" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Entry Text="{Binding SubTextColorHex}"
+                           TextColor="#DDDDDD"
+                           Placeholder="#DDDDDD"
+                           PlaceholderColor="#777777"
+                           BackgroundColor="#2A2A2A" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="{Binding SubTextRed, StringFormat='R {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                        <Label Text="{Binding SubTextGreen, StringFormat='G {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                        <Label Text="{Binding SubTextBlue, StringFormat='B {0:F0}'}" TextColor="#AAAAAA" FontSize="12" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <Border Grid.Column="1"
+                        WidthRequest="56"
+                        HeightRequest="56"
+                        Stroke="#666666"
+                        StrokeThickness="1"
+                        BackgroundColor="{Binding SubTextPreviewColor}"
+                        VerticalOptions="Start">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                </Border>
+            </Grid>
+
+            <Label Text="Kiosk idle sub text font family" TextColor="#DDDDDD" />
+            <Entry Text="{Binding IdleSubTextFontFamily}"
+                   TextColor="#DDDDDD"
+                   Placeholder="Default"
+                   PlaceholderColor="#777777"
+                   BackgroundColor="#2A2A2A" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Label Text="Kiosk idle sub text font size" TextColor="#DDDDDD" />
+                    <Entry Text="{Binding IdleSubTextFontSize}"
+                           Keyboard="Numeric"
+                           TextColor="#DDDDDD"
+                           Placeholder="14"
+                           PlaceholderColor="#777777"
+                           BackgroundColor="#2A2A2A" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Kiosk idle sub text font style" TextColor="#DDDDDD" />
+                    <Picker ItemsSource="{Binding FontAttributeOptions}"
+                            SelectedItem="{Binding IdleSubTextFontAttributes}"
+                            TextColor="#DDDDDD"
+                            BackgroundColor="#2A2A2A" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Kiosk idle note image" TextColor="#DDDDDD" />
+            <Border Stroke="#444444"
+                    StrokeThickness="1"
+                    BackgroundColor="#111111"
+                    HeightRequest="220">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <WebView Source="{Binding ImagePreviewWebSource}"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Fill" />
+            </Border>
+
+            <Label Text="{Binding ImageStatus}"
+                   TextColor="#AAAAAA"
+                   FontSize="12"
+                   LineBreakMode="TailTruncation" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Pick image"
+                        Command="{Binding PickImageCommand}"
+                        BackgroundColor="#0078FF"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="FillAndExpand" />
+                <Button Text="Clear"
+                        Command="{Binding ClearImageCommand}"
+                        BackgroundColor="#555555"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Reload"
+                        Command="{Binding LoadCommand}"
+                        BackgroundColor="#555555"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="FillAndExpand" />
+                <Button Text="Save"
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="#DDDDDD"
+                   FontSize="13"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

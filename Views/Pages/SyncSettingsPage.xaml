@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PunchKioskMobile.Views.Pages.SyncSettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:PunchKioskMobile.ViewModels"
+    x:DataType="viewModels:SyncSettingsViewModel"
+    Title="Sync Settings"
+    BackgroundColor="#1E1E1E">
+
+  <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="18">
+      <Label Text="⚙️ Sync Settings"
+             FontSize="22"
+             TextColor="#DDDDDD"
+             FontAttributes="Bold"
+             HorizontalOptions="Center" />
+
+            <Label Text="Server URL:" TextColor="#DDDDDD" />
+      <Entry Text="{Binding ServerUrl}"
+             Placeholder="https://yourserver.com"
+             TextColor="#DDDDDD"
+             PlaceholderColor="#777"
+             BackgroundColor="#2A2A2A"
+             HeightRequest="42"
+             Keyboard="Url" />
+
+            <Label Text="Sync Interval (minutes):" TextColor="#DDDDDD" />
+      <Entry Text="{Binding SyncMinutes}"
+             Keyboard="Numeric"
+             TextColor="#DDDDDD"
+             PlaceholderColor="#777"
+             BackgroundColor="#2A2A2A"
+             HeightRequest="42" />
+
+      <Label Text="Idle Note display inactivity time (minutes):" TextColor="#DDDDDD" />
+      <Entry Text="{Binding IdleNoteInactivityMinutes}"
+             Keyboard="Numeric"
+             TextColor="#DDDDDD"
+             Placeholder="5"
+             PlaceholderColor="#777"
+             BackgroundColor="#2A2A2A"
+             HeightRequest="42" />
+
+      <Label Text="Kiosk Device ID:" TextColor="#DDDDDD" />
+      <Entry Text="{Binding KioskDeviceId, Mode=OneWay}"
+             IsReadOnly="True"
+             TextColor="#AAAAAA"
+             BackgroundColor="#2A2A2A"
+             HeightRequest="42" />
+
+      <Label Text="Kiosk Device Name:" TextColor="#DDDDDD" />
+      <Entry Text="{Binding KioskDeviceName}"
+             Placeholder="Leave empty to use device ID"
+             TextColor="#DDDDDD"
+             PlaceholderColor="#777"
+             BackgroundColor="#2A2A2A"
+             HeightRequest="42" />
+
+      <Label Text="Punch camera:" TextColor="#DDDDDD">
+        <Label.IsVisible>
+          <OnPlatform x:TypeArguments="x:Boolean" Default="False">
+            <On Platform="Android" Value="True" />
+          </OnPlatform>
+        </Label.IsVisible>
+      </Label>
+      <Picker ItemsSource="{Binding CameraOptions}"
+              SelectedIndex="{Binding SelectedCameraIndex}"
+              TextColor="#DDDDDD"
+              BackgroundColor="#2A2A2A">
+        <Picker.IsVisible>
+          <OnPlatform x:TypeArguments="x:Boolean" Default="False">
+            <On Platform="Android" Value="True" />
+          </OnPlatform>
+        </Picker.IsVisible>
+      </Picker>
+      <Label Text="USB camera rotation:" IsVisible="{Binding ShowUsbRotation}" TextColor="#DDDDDD" />
+      <Picker ItemsSource="{Binding UsbRotationOptions}"
+              SelectedIndex="{Binding UsbPreviewRotationIndex}"
+              IsVisible="{Binding ShowUsbRotation}"
+              TextColor="#DDDDDD"
+              BackgroundColor="#2A2A2A" />
+      <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowUsbRotation}">
+        <Label Text="Mirror USB camera" TextColor="#DDDDDD" VerticalOptions="Center" />
+        <Switch Grid.Column="1" IsToggled="{Binding UsbCameraMirror}">
+          <Switch.Style>
+            <Style TargetType="Switch">
+              <Setter Property="OnColor" Value="#0080FF" />
+              <Setter Property="ThumbColor" Value="#FFFFFF" />
+            </Style>
+          </Switch.Style>
+        </Switch>
+      </Grid>
+      <Label Text="Flyout Password:" FontAttributes="Bold" TextColor="#DDDDDD"/>
+      <Entry
+          Text="{Binding FlyoutPassword}"
+          IsPassword="True"
+          Placeholder="Enter password"
+          TextColor="#DDDDDD"
+          PlaceholderColor="#777"
+          BackgroundColor="#2A2A2A"
+          />
+
+      <Label Text="Relock Time (seconds):" FontAttributes="Bold" TextColor="#DDDDDD"/>
+      <Entry
+          Text="{Binding FlyoutRelockSeconds}"
+          Keyboard="Numeric"
+          Placeholder="e.g. 180"
+          TextColor="#DDDDDD"
+          PlaceholderColor="#777"
+             BackgroundColor="#2A2A2A"/>
+
+      <HorizontalStackLayout Spacing="10">
+        <Button Text="💾 Save"
+                Command="{Binding SaveCommand}"
+                BackgroundColor="#4CAF50"
+                TextColor="#DDDDDD"
+                HorizontalOptions="FillAndExpand"
+                HeightRequest="45" />
+        <Button Text="↩️ Reset"
+                Command="{Binding ResetCommand}"
+                BackgroundColor="#555"
+                TextColor="#DDDDDD"
+                HorizontalOptions="FillAndExpand"
+                HeightRequest="45" />
+      </HorizontalStackLayout>
+
+      <Label Text="{Binding StatusMessage}"
+             TextColor="#DDD"
+             FontSize="13"
+             HorizontalOptions="Center"
+             HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

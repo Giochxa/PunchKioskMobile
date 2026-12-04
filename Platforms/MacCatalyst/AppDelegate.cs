@@ -1,7 +1,7 @@
 ﻿using Foundation;
 
 namespace PunchKioskMobile
-{   
+{
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate
     {

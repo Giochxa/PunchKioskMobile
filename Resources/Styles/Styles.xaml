@@ -424,4 +424,8 @@
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
     </Style>
 
+    <Style Class="ShellContent" TargetType="Label">
+        <Setter Property="TextColor" Value="White" />
+    </Style>
+
 </ResourceDictionary>

@@ -1,17 +1,16 @@
-﻿// ViewModels/BaseViewModel.cs
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace PunchKioskMobile.ViewModels
+namespace PunchKioskMobile.ViewModels;
+
+// Base class for all ViewModels – provides property change notification
+public partial class BaseViewModel : ObservableObject
 {
-    public class BaseViewModel : INotifyPropertyChanged
-    {
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void Set<T>(ref T backingStore, T value, [CallerMemberName] string propertyName = "")
-        {
-            if (object.Equals(backingStore, value)) return;
-            backingStore = value;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsNotBusy))]
+    private bool isBusy;
+
+    public bool IsNotBusy => !IsBusy;
+
+    [ObservableProperty]
+    private string title = string.Empty;
 }

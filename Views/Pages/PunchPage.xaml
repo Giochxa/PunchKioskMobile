@@ -1,17 +1,331 @@
-<!-- Views/Pages/PunchPage.xaml -->
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             xmlns:ff="clr-namespace:FFImageLoading.Maui;assembly=FFImageLoading.Maui"
+             xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
+
              x:Class="PunchKioskMobile.Views.Pages.PunchPage"
-             Title="Punch">
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
-            <Label Text="Employee Code" />
-            <Entry Text="{Binding EmployeeCode}" Placeholder="Enter code" Keyboard="Numeric" />
-            <HorizontalStackLayout Spacing="12">
-                <Button Text="Punch IN" Command="{Binding PunchInCommand}" />
-                <Button Text="Punch OUT" Command="{Binding PunchOutCommand}" />
-            </HorizontalStackLayout>
-            <Label Text="{Binding StatusMessage}" />
-        </VerticalStackLayout>
-    </ScrollView>
+             BackgroundColor="#1E1E1E"
+             Title="Punch Kiosk">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12"
+              HorizontalOptions="Fill" VerticalOptions="Center" Margin="0,0,6,0">
+            <Label Text="Punch Kiosk" FontSize="20" FontAttributes="Bold"
+                   TextColor="#DDDDDD" VerticalOptions="Center"
+                   LineBreakMode="TailTruncation" MaxLines="1" />
+            <Frame Grid.Column="1" BackgroundColor="#1E1E1E"
+                   Padding="4,2" CornerRadius="5" HasShadow="False"
+                   VerticalOptions="Center" BorderColor="{Binding ConnectionColor}">
+                <Label Text="{Binding ConnectionStatus}" TextColor="{Binding ConnectionColor}"
+                       FontSize="10" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Frame>
+        </Grid>
+    </Shell.TitleView>
+
+    <AbsoluteLayout x:Name="RootLayout">
+        <AbsoluteLayout.GestureRecognizers>
+            <TapGestureRecognizer Tapped="Activity_Tapped" />
+        </AbsoluteLayout.GestureRecognizers>
+
+        <!-- 🟩 Main Grid -->
+        <Grid x:Name="HomeGrid" AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              RowSpacing="5"
+              ColumnSpacing="0"
+              BackgroundColor="#1E1E1E"
+              Padding="10">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <!-- Camera -->
+                <RowDefinition Height="40" />
+                <!-- Clock -->
+                <RowDefinition Height="56" />
+                <!-- Entry -->
+                <RowDefinition Height="1.15*" />
+                <!-- Keypad -->
+                <RowDefinition Height="60" />
+                <!-- Submit -->
+            </Grid.RowDefinitions>
+
+            <!-- 🟦 CAMERA PREVIEW -->
+            <AbsoluteLayout x:Name="CameraPreviewHost" Grid.Row="0" IsClippedToBounds="True" />
+            <Grid x:Name="CameraOfflineOverlay" Grid.Row="0" IsVisible="False"
+                  BackgroundColor="#1E1E1E" InputTransparent="True">
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Image Source="camera_offline.png" WidthRequest="72" HeightRequest="72" />
+                    <Label Text="Camera offline" TextColor="#AAAAAA" FontSize="16"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- 🕓 CLOCK -->
+            <Label x:Name="ClockLabel"
+                   Grid.Row="1"
+                   Text="--/--/----, --:--:--"
+                   FontAttributes="Bold"
+                   FontFamily="Consolas"
+                   FontSize="22"
+                   TextColor="#DDDDDD"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+
+            <!-- 🧾 EMPLOYEE ID -->
+            <Entry x:Name="EmployeeIdEntry"
+                   Grid.Row="2"
+                   Text="{Binding EnteredId}"
+                   Keyboard="Numeric"
+                   Placeholder="შეიყვანეთ ID"
+                   PlaceholderColor="#AAAAAA"
+                   TextColor="#FFFFFF"
+                   BackgroundColor="#222222"
+                   IsPassword="True"
+                   IsReadOnly="True"
+                   HorizontalTextAlignment="Center"
+                   IsTextPredictionEnabled="False"
+                   IsSpellCheckEnabled="False"
+                   FontSize="28"
+                   HorizontalOptions="Fill"
+                   VerticalOptions="Fill" />
+
+            <!-- 🔢 KEYPAD -->
+            <Grid x:Name="KeypadGrid"
+                  Grid.Row="3"
+                  RowSpacing="6"
+                  ColumnSpacing="10"
+                  Padding="0"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="Fill">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Text="1" Grid.Row="0" Grid.Column="0" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="2" Grid.Row="0" Grid.Column="1" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="3" Grid.Row="0" Grid.Column="2" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+
+                <Button Text="4" Grid.Row="1" Grid.Column="0" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="5" Grid.Row="1" Grid.Column="1" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="6" Grid.Row="1" Grid.Column="2" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+
+                <Button Text="7" Grid.Row="2" Grid.Column="0" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="8" Grid.Row="2" Grid.Column="1" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="9" Grid.Row="2" Grid.Column="2" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+
+                <Button Text="C" Grid.Row="3" Grid.Column="0" Clicked="Clear_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="0" Grid.Row="3" Grid.Column="1" Clicked="Digit_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+                <Button Text="⌫" Grid.Row="3" Grid.Column="2" Clicked="Backspace_Clicked" Style="{StaticResource KeypadButtonStyle}" />
+            </Grid>
+
+            <!-- 🟩 SUBMIT BUTTON -->
+            <Button x:Name="SubmitButton"
+                    Grid.Row="4"
+                    Text="დადასტურება"
+                    Clicked="Submit_Clicked"
+                    BackgroundColor="#0078FF"
+                    TextColor="#FFFFFF"
+                    CornerRadius="10"
+                    FontSize="24"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill" />
+        </Grid>
+
+        <!-- 🟦 RESULT OVERLAY -->
+        <Grid x:Name="ResultOverlay"
+      AbsoluteLayout.LayoutBounds="0,0,1,1"
+      AbsoluteLayout.LayoutFlags="All"
+      BackgroundColor="#1E1E1E"
+      Opacity="0"
+      IsVisible="False">
+
+            <VerticalStackLayout HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         Spacing="6"
+                         Padding="10"
+                         BackgroundColor="#1E1E1E">
+
+                <!-- 🔹 LAYERED ANIMATION + PHOTO (Grid with 2 children) -->
+                <Grid WidthRequest="150"
+              HeightRequest="150">
+
+                    <!-- 🌀 GIF animation (always under the photo) -->
+                    <ff:CachedImage
+                x:Name="CaptureAnimation"
+                Source="capture_animation.gif"
+                
+                IsVisible="{Binding ShowCaptureAnimation}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+                    <!-- 📸 Captured photo (appears above GIF) -->
+                    <Image x:Name="ResultImage"
+                   Aspect="AspectFit"
+                   IsVisible="{Binding ShowCaptureAnimation, Converter={StaticResource InverseBoolConverter}}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- 📝 Result text -->
+                <Label x:Name="ResultLabel"
+               Margin="0,200,0,0"
+               FontSize="50"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"
+               TextColor="White"
+               LineBreakMode="WordWrap"
+               MaxLines="2" />
+
+                <!-- 🕒 Time -->
+                <Label x:Name="ClockLabel1"
+               FontAttributes="Bold"
+               FontSize="20"
+               TextColor="White"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"
+               FontFamily="Consolas"
+               Text="--/--/----, --:--:--" />
+            </VerticalStackLayout>
+
+            <Border x:Name="SuccessNotesBorder"
+                    VerticalOptions="End"
+                    HorizontalOptions="Center"
+                    Margin="24,0,24,32"
+                    Padding="16,12"
+                    Stroke="#4D96FF"
+                    StrokeThickness="4"
+                    BackgroundColor="#DD111111"
+                    IsVisible="False">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout x:Name="SuccessNotesPanel"
+                                     Spacing="8">
+                    <Label x:Name="BirthdayNoteLabel"
+                           Text="{Binding SuccessBirthdayNote}"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#FFD166"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap" />
+                    <Label x:Name="KioskNoteLabel"
+                           Text="{Binding SuccessKioskNote}"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#FFFFFF"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+
+            <AbsoluteLayout x:Name="BalloonsLayer"
+                            ZIndex="10"
+                            InputTransparent="True"
+                            IsVisible="False">
+                <shapes:Ellipse x:Name="Balloon1" Fill="#FF4D6D" WidthRequest="44" HeightRequest="58" AbsoluteLayout.LayoutBounds="0.12,0.93,44,58" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <shapes:Ellipse x:Name="Balloon2" Fill="#FFD166" WidthRequest="36" HeightRequest="50" AbsoluteLayout.LayoutBounds="0.28,0.96,36,50" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <shapes:Ellipse x:Name="Balloon3" Fill="#4D96FF" WidthRequest="42" HeightRequest="56" AbsoluteLayout.LayoutBounds="0.45,0.94,42,56" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <shapes:Ellipse x:Name="Balloon4" Fill="#06D6A0" WidthRequest="40" HeightRequest="54" AbsoluteLayout.LayoutBounds="0.62,0.97,40,54" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <shapes:Ellipse x:Name="Balloon5" Fill="#B95CFF" WidthRequest="44" HeightRequest="58" AbsoluteLayout.LayoutBounds="0.80,0.94,44,58" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <shapes:Ellipse x:Name="Balloon6" Fill="#F77F00" WidthRequest="34" HeightRequest="48" AbsoluteLayout.LayoutBounds="0.92,0.98,34,48" AbsoluteLayout.LayoutFlags="PositionProportional" />
+            </AbsoluteLayout>
+        </Grid>
+
+        <Grid x:Name="IdleNoteOverlay"
+              AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              BackgroundColor="#1E1E1E"
+              IsVisible="False"
+              ZIndex="20">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="IdleNoteOverlay_Tapped" />
+            </Grid.GestureRecognizers>
+
+            <Button x:Name="IdleNoteCloseButton"
+                    Text="×"
+                    Clicked="IdleNoteCloseButton_Clicked"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#1E1E1E"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    CornerRadius="24"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    Padding="0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    Margin="0,24,24,0"
+                    ZIndex="2" />
+
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="24"
+                                 Padding="24">
+                <Border x:Name="IdleNoteImageFrame"
+                        StrokeThickness="0"
+                        BackgroundColor="Transparent"
+                        Padding="0"
+                        IsVisible="False"
+                        WidthRequest="330"
+                        HeightRequest="260"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <Image x:Name="IdleNoteImage"
+                           Aspect="AspectFit"
+                           IsAnimationPlaying="True"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+                <Label x:Name="IdleNoteLabel"
+                       FontSize="45"
+                       FontAttributes="Bold,Italic"
+                       TextColor="#FFFFFF"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+
+            <Label x:Name="IdleSubTextLabel"
+                   Text="დასაფიქსირებლად შეეხეთ ეკრანს"
+                   FontSize="25"
+                   TextColor="#DDDDDD"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="NoWrap"
+                   Margin="16,0,16,28"
+                   VerticalOptions="End" />
+        </Grid>
+
+        <Grid x:Name="StartupOverlay"
+              AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              BackgroundColor="#1E1E1E"
+              IsVisible="False"
+              ZIndex="30">
+            <Image x:Name="StartupLogo"
+                   Source="startup_logo.png"
+                   Aspect="AspectFit"
+                   WidthRequest="120"
+                   HeightRequest="120"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   AutomationProperties.IsInAccessibleTree="False" />
+        </Grid>
+    </AbsoluteLayout>
 </ContentPage>

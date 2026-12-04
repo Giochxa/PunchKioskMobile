@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PunchKioskMobile.Views.Pages.EmployeeListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:PunchKioskMobile.Models"
+    Title="Employees"
+    BackgroundColor="#1E1E1E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="12">
+
+            <!-- 🔹 Header -->
+            <Label Text="👥 Employee List"
+       FontSize="20"
+       TextColor="White"
+       FontAttributes="Bold"
+       HorizontalOptions="Center" />
+
+            <!-- 🔹 Buttons -->
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Button Text="⬇️ Refresh"
+                        Command="{Binding RefreshFromServerCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        CornerRadius="6"
+                        HeightRequest="42" />
+                <Button Text="🎯 Apply Filters"
+                        Command="{Binding FilterEmployeesCommand}"
+                        BackgroundColor="#1976D2"
+                        TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        CornerRadius="6"
+                        HeightRequest="42" />
+            </HorizontalStackLayout>
+
+            <!-- 🔹 Filter Section -->
+            <Frame BackgroundColor="#2A2A2A"
+                   Padding="8"
+                   CornerRadius="10"
+                   BorderColor="#444"
+                   Margin="0,5,0,5">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8"
+                          RowSpacing="6">
+
+                        <!-- Row 1 -->
+                        <Entry Grid.Row="0" Grid.Column="0"
+                               Placeholder="Full Name"
+                               Text="{Binding SearchName}"
+                               BackgroundColor="#333"
+                               TextColor="White"
+                               PlaceholderColor="#888"
+                               HeightRequest="36"/>
+
+                        <Entry Grid.Row="0" Grid.Column="1"
+                               Placeholder="Personal ID"
+                               Text="{Binding SearchPersonalId}"
+                               BackgroundColor="#333"
+                               TextColor="White"
+                               PlaceholderColor="#888"
+                               HeightRequest="36"/>
+
+                        <!-- Row 2 -->
+                        <Picker Grid.Row="1" Grid.ColumnSpan="2"
+                                Title="Active Status"
+                                SelectedIndexChanged="OnActiveStatusChanged"
+                                TextColor="White"
+                                BackgroundColor="#333"
+                                HeightRequest="36">
+                            <Picker.Items>
+                                <x:String>All</x:String>
+                                <x:String>Active Only</x:String>
+                                <x:String>Inactive Only</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 🔹 Employee List -->
+            <CollectionView x:Name="EmployeesCollectionView"
+                            ItemsSource="{Binding Employees}"
+                            BackgroundColor="#1E1E1E"
+                            Margin="0,5,0,10"
+                            VerticalOptions="FillAndExpand">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Employee">
+                        <Frame BorderColor="#444"
+                               CornerRadius="10"
+                               Padding="10"
+                               Margin="5"
+                               BackgroundColor="#222">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding FullName}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="12">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding PersonalId, StringFormat='Personal ID: {0}'}"
+                                           FontSize="13"
+                                           TextColor="#BBB"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding BirthDateText, StringFormat='Birthday: {0}'}"
+                                           FontSize="13"
+                                           TextColor="#BBB"
+                                           HorizontalTextAlignment="End" />
+                                </Grid>
+                                <Label Text="{Binding UniqueId, StringFormat='Unique ID: {0}'}"
+                                       FontSize="12"
+                                       TextColor="#999" />
+                                <Label Text="{Binding ActiveStatusText, StringFormat='Status: {0}'}"
+                                       FontSize="12"
+                                       TextColor="#AAA" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

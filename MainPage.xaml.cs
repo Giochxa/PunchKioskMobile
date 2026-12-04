@@ -1,4 +1,4 @@
-﻿namespace PucnhKioskMobile
+﻿namespace PunchKioskMobile
 {
     public partial class MainPage : ContentPage
     {

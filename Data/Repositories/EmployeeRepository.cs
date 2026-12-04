@@ -1,79 +1,60 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using PunchKioskMobile.Data.LocalDb;
 using PunchKioskMobile.Models;
 
-namespace PunchKioskMobile.Data.Repositories
+namespace PunchKioskMobile.Data.Repositories;
+
+public class EmployeeRepository : IEmployeeRepository
 {
-    public class EmployeeRepository : IEmployeeRepository
+    private readonly IDbContextFactory<AppDbContext> _dbFactory;
+
+    public EmployeeRepository(IDbContextFactory<AppDbContext> dbFactory)
     {
-        private readonly AppDbContext _context;
+        _dbFactory = dbFactory;
+    }
 
-        public EmployeeRepository(AppDbContext context)
+    public async Task<List<Employee>> GetAllAsync()
+    {
+        await using var context = await _dbFactory.CreateDbContextAsync();
+        return await context.Employees.AsNoTracking().OrderBy(e => e.FullName).ToListAsync();
+    }
+
+    public async Task<Employee?> GetByUniqueIdAsync(string uniqueId)
+    {
+        await using var context = await _dbFactory.CreateDbContextAsync();
+        return await context.Employees.AsNoTracking().FirstOrDefaultAsync(e => e.UniqueId == uniqueId && e.IsActive);
+    }
+
+    public async Task AddOrUpdateAsync(Employee employee)
+    {
+        await using var context = await _dbFactory.CreateDbContextAsync();
+        var existing = await context.Employees.FirstOrDefaultAsync(e => e.UniqueId == employee.UniqueId);
+        if (existing != null)
         {
-            _context = context;
+            existing.FullName = employee.FullName;
+            existing.IsActive = employee.IsActive;
+            existing.PersonalId = employee.PersonalId;
+            existing.BirthDate = employee.BirthDate;
+            existing.KioskNote = employee.KioskNote;
+            existing.KioskNoteValidFrom = employee.KioskNoteValidFrom;
+            existing.KioskNoteValidTo = employee.KioskNoteValidTo;
+        }
+        else
+        {
+            context.Employees.Add(employee);
         }
 
-        public async Task<Employee> GetByIdAsync(int id)
-        {
-            return await _context.Employees
-                .FirstOrDefaultAsync(e => e.Id == id);
-        }
+        await context.SaveChangesAsync();
+    }
 
-        public async Task<Employee> GetByCodeAsync(string employeeCode)
-        {
-            return await _context.Employees
-                .FirstOrDefaultAsync(e => e.EmployeeCode == employeeCode);
-        }
-
-        public async Task<List<Employee>> GetAllAsync()
-        {
-            return await _context.Employees
-                .OrderBy(e => e.FullName)
-                .ToListAsync();
-        }
-
-        public async Task<List<Employee>> SearchAsync(string searchTerm)
-        {
-            return await _context.Employees
-                .Where(e => e.FullName.Contains(searchTerm) ||
-                           e.EmployeeCode.Contains(searchTerm) ||
-                           e.Position.Contains(searchTerm))
-                .OrderBy(e => e.FullName)
-                .ToListAsync();
-        }
-
-        public async Task<Employee> AddAsync(Employee employee)
-        {
-            employee.CreatedAt = DateTime.UtcNow;
-            employee.UpdatedAt = DateTime.UtcNow;
-
-            _context.Employees.Add(employee);
-            await _context.SaveChangesAsync();
-            return employee;
-        }
-
-        public async Task<Employee> UpdateAsync(Employee employee)
-        {
-            employee.UpdatedAt = DateTime.UtcNow;
-            _context.Employees.Update(employee);
-            await _context.SaveChangesAsync();
-            return employee;
-        }
-
-        public async Task<bool> DeleteAsync(int id)
-        {
-            var employee = await GetByIdAsync(id);
-            if (employee == null)
-                return false;
-
-            _context.Employees.Remove(employee);
-            await _context.SaveChangesAsync();
-            return true;
-        }
-
-        public async Task<bool> EmployeeCodeExistsAsync(string employeeCode)
-        {
-            return await _context.Employees
-                .AnyAsync(e => e.EmployeeCode == employeeCode);
-        }
+    public async Task AddRangeOrUpdateAsync(IEnumerable<Employee> employees)
+    {
+        foreach (var emp in employees)
+            await AddOrUpdateAsync(emp);
     }
 }

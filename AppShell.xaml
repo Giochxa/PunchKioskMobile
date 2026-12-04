@@ -1,7 +1,67 @@
-<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:local="clr-namespace:PunchKioskMobile.Views"
-       x:Class="PunchKioskMobile.AppShell">
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="PunchKioskMobile.Views.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:PunchKioskMobile.Views.Pages"
+    Shell.FlyoutBehavior="Flyout"   
+    FlyoutBackgroundColor ="#1E1E1E"
+    FlyoutIcon="appiconfly.png"
+    Shell.BackgroundColor="#1E1E1E"
+    Shell.TitleColor="#DDDDDD"
+    Shell.TabBarForegroundColor="White">
 
-    <ShellContent Title="Punch" ContentTemplate="{DataTemplate local:PunchPage}" />
+   
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid>
+
+
+                <Label Grid.Column="1" 
+                       Text="{Binding Title}"
+                       TextColor="#DDDDDD" 
+                    FontAttributes="None"
+                       VerticalTextAlignment="Center" 
+                       Padding="10"/>
+
+
+
+                <Image Grid.Column="0" 
+                       Source="{Binding FlyoutIcon}" 
+                       HeightRequest="50" 
+                       HorizontalOptions="Center"/>
+                
+
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <ShellContent
+        Title="Punch Kiosk"
+        ContentTemplate="{DataTemplate pages:PunchPage}" />
+
+    <ShellContent
+        Title="Employees"
+        ContentTemplate="{DataTemplate pages:EmployeeListPage}" />
+
+    <ShellContent
+        Title="Sync Punches"
+        ContentTemplate="{DataTemplate pages:SyncStatusPage}" />
+    <ShellContent
+        Title="Sync Settings"
+        ContentTemplate="{DataTemplate pages:SyncSettingsPage}" />
+
+    <FlyoutItem Title="Kiosk Note">
+        <ShellContent
+            Title="Kiosk idle note"
+            ContentTemplate="{DataTemplate pages:KioskIdleNotePage}" />
+    </FlyoutItem>
+
+
+    
+
 </Shell>
+
+
+

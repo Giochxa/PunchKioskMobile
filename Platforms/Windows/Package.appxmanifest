@@ -8,7 +8,7 @@
 
   <Identity Name="maui-package-name-placeholder" Publisher="CN=User Name" Version="0.0.0.0" />
 
-  <mp:PhoneIdentity PhoneProductId="3B97AB0F-7008-4FD6-AEA1-B669756BE92F" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+  <mp:PhoneIdentity PhoneProductId="E5C8B831-DBB5-4FFD-ADC2-484E7DF9D90C" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>$placeholder$</DisplayName>
@@ -40,7 +40,9 @@
   </Applications>
 
   <Capabilities>
-    <rescap:Capability Name="runFullTrust" />
+      <rescap:Capability Name="runFullTrust" />
+      <DeviceCapability Name="webcam" />
+      <DeviceCapability Name="microphone" />
   </Capabilities>
 
 </Package>

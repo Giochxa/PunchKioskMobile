@@ -361,3 +361,14 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local credentials, signing material, and workspace state
+Signing.Local.props
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.csproj.user
+*.Backup.tmp
+*.tmp
+.codex/
+.agents/

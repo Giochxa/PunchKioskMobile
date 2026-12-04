@@ -9,13 +9,13 @@
             Spacing="25">
             <Image
                 Source="dotnet_bot.png"
-                HeightRequest="185"
+                HeightRequest="200"
                 Aspect="AspectFit"
                 SemanticProperties.Description="dot net bot in a race car number eight" />
 
             <Label
                 Text="Hello, World!"
-                Style="{StaticResource Headline}"
+                FontSize="24" FontAttributes="Bold"
                 SemanticProperties.HeadingLevel="Level1" />
 
             <Label

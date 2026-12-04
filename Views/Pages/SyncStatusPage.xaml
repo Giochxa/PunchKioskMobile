@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PunchKioskMobile.Views.Pages.SyncStatusPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:PunchKioskMobile.Models"
+    xmlns:viewModels="clr-namespace:PunchKioskMobile.ViewModels"
+    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+    x:DataType="viewModels:SyncStatusViewModel"
+    Title="Sync Status"
+    BackgroundColor="#1E1E1E">
+
+    <Grid RowDefinitions="Auto,*" Padding="15" RowSpacing="10">
+
+        <!-- 🔹 Top Section -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+
+            <Label Text="📡 Sync Status"
+                   FontSize="20"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- 🔹 Buttons -->
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Button Text="🔄 Push Unsynced"
+                        Command="{Binding PushPunchesCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        CornerRadius="6"
+                        HeightRequest="42" />
+                <Button Text="⬇️ Refresh"
+                        Command="{Binding LoadPunchesCommand}"
+                        BackgroundColor="#333"
+                        TextColor="White"
+                        CornerRadius="6"
+                        HeightRequest="42" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Button Text="🧹 Clear Local"
+                        Command="{Binding ClearAllPunchesCommand}"
+                        BackgroundColor="DarkRed"
+                        TextColor="White"
+                        CornerRadius="6"
+                        HeightRequest="42" />
+                <Button Text="🎯 Apply Filters"
+                        Command="{Binding FilterPunchesCommand}"
+                        BackgroundColor="#1976D2"
+                        TextColor="White"
+                        CornerRadius="6"
+                        HeightRequest="42" />
+            </HorizontalStackLayout>
+
+            <!-- 🔎 Filter Area -->
+            <Frame BackgroundColor="#2A2A2A"
+                   Padding="8"
+                   CornerRadius="10"
+                   BorderColor="#444"
+                   Margin="0,5,0,0">
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="8"
+                      RowSpacing="6">
+
+                    <Entry Grid.Row="0" Grid.Column="0"
+                           Placeholder="Employee Name"
+                           Text="{Binding SearchName}"
+                           BackgroundColor="#333"
+                           TextColor="White"
+                           PlaceholderColor="#888"
+                           HeightRequest="36"/>
+
+                    <Entry Grid.Row="0" Grid.Column="1"
+                           Placeholder="Personal ID"
+                           Text="{Binding SearchPersonalId}"
+                           BackgroundColor="#333"
+                           TextColor="White"
+                           PlaceholderColor="#888"
+                           HeightRequest="36"/>
+
+                    <DatePicker Grid.Row="1" Grid.Column="0"
+                                Date="{Binding FromDate, Mode=TwoWay, TargetNullValue={x:Static system:DateTime.Today}}"
+                                TextColor="White"
+                                BackgroundColor="#333"
+                                HeightRequest="36" />
+                    <DatePicker Grid.Row="1" Grid.Column="1"
+                                Date="{Binding ToDate, Mode=TwoWay, TargetNullValue={x:Static system:DateTime.Today}}"
+                                TextColor="White"
+                                BackgroundColor="#333"
+                                HeightRequest="36" />
+
+                    <Picker Grid.Row="2" Grid.ColumnSpan="2"
+                            Title="Synced Status"
+                            SelectedIndexChanged="OnSyncedStatusChanged"
+                            TextColor="White"
+                            BackgroundColor="#333"
+                            HeightRequest="36">
+                        <Picker.Items>
+                            <x:String>All</x:String>
+                            <x:String>Synced Only</x:String>
+                            <x:String>Unsynced Only</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+            </Frame>
+        </VerticalStackLayout>
+
+        <!-- 🔹 Punch List -->
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Punches}"
+            Margin="0,5,0,0"
+            BackgroundColor="#1E1E1E"
+            VerticalOptions="FillAndExpand">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:PunchRecord">
+                    <Frame Margin="0,4"
+                           Padding="8"
+                           BackgroundColor="#222"
+                           BorderColor="#444"
+                           CornerRadius="10">
+
+                        <Grid ColumnDefinitions="*,100" ColumnSpacing="10">
+
+                            <!-- Left: Text info -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding Employee.FullName}"
+                                       FontAttributes="Bold"
+                                       FontSize="15"
+                                       TextColor="White" />
+                                <Label Text="{Binding Employee.PersonalId}"
+                                       FontSize="12"
+                                       TextColor="#AAA" />
+                                <Label Text="{Binding Employee.UniqueId}"
+                                       FontSize="12"
+                                       TextColor="#AAA" />
+                                <Label Text="{Binding PunchTimePlus4, StringFormat='{}{0:dd-MM-yyyy HH:mm:ss }'}"
+                                       FontSize="12"
+                                       TextColor="#DDD" />
+                                <Label Text="{Binding IsSynced, StringFormat='Synced: {0}'}"
+                                       FontSize="12"
+                                       TextColor="#DDD" />
+                            </VerticalStackLayout>
+
+                            <!-- Right: Image with tap gesture -->
+                            <Frame Grid.Column="1"
+                                   Padding="0"
+                                   HasShadow="False"
+                                   BorderColor="#333"
+                                   CornerRadius="6"
+                                   HeightRequest="80"
+                                   WidthRequest="100"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center">
+                                <Image Source="{Binding ImagePath}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="80"
+                                       WidthRequest="100"
+                                       BackgroundColor="#111"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            CommandParameter="{Binding ImagePath}"
+                                            Tapped="OnThumbnailTapped" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </Frame>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 🔍 Fullscreen Image Overlay -->
+        <Grid x:Name="ImagePreviewOverlay"
+              Grid.RowSpan="2"
+              BackgroundColor="#CC000000"
+              IsVisible="False"
+              Opacity="0"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand">
+
+            <!-- Optional close button -->
+            <Label Text="✕"
+                   FontSize="28"
+                   TextColor="White"
+                   HorizontalOptions="End"
+                   VerticalOptions="Start"
+                   Margin="15"
+                   Opacity="0.8">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPreviewTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Image x:Name="PreviewImage"
+                   Aspect="AspectFit"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   HeightRequest="600"
+                   WidthRequest="600">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPreviewTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+        </Grid>
+
+    </Grid>
+</ContentPage>
